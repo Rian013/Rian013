@@ -61,7 +61,7 @@ Built an Extended Kalman Filter from scratch to fuse GPS and IMU data in ROS2. C
 
 ---
 
-### Dynamic Object Tracking with PX150 Robotic Arm
+### [Dynamic Object Tracking with PX150 Robotic Arm](https://github.com/Rian013/px150-object-tracking)
 Built a full ROS2 pipeline where a robotic arm tracks and follows moving objects in real time using YOLOv8 for detection and ArUco markers for camera-to-workspace calibration.
 
 `ROS2` `YOLOv8` `OpenCV` `ArUco` `TF2`
