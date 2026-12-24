@@ -163,8 +163,20 @@ class Escort(Node):
                 out.publish(Twist())
                 continue
             s=self.distance-i
-            goal=next(p for length,p in self.trail if length>=s)
-            out.publish(command(self.poses[i],goal))
+            # Interpolate even on the initial one-metre trail segments.
+            a,p=self.trail[0]
+            goal=p
+            for b,q in self.trail[1:]:
+                if s<=b:
+                    u=max(0.,min(1.,(s-a)/(b-a)))
+                    goal=tuple(v+u*(w-v) for v,w in zip(p,q))
+                    break
+                a,p=b,q
+            ahead=self.trail[-1][1] if i==1 else self.poses.get(i-1,())[:2]
+            if not ahead or math.dist(self.poses[i][:2],ahead)<.68:
+                out.publish(Twist())
+            else:
+                out.publish(command(self.poses[i],goal))
 
 
 def spin(cls):

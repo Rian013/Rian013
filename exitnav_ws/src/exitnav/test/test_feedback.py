@@ -49,6 +49,7 @@ class Feedback(TestCase):
             Escort.follow(escort,msg)
             escort.poses={i:(*group[i],0.) for i in range(1,5)}
             Escort.tick(escort)
+            self.assertGreater(min(math.dist(a,b) for a,b in zip(group,group[1:])),.54)
             closest=min(closest,*(math.dist(p,obs) for p in group))
             group=[robot.vel.step(group[0])]+[
                 out.step(group[i]) for i,out in escort.outputs.items()]
