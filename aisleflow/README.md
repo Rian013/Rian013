@@ -1,11 +1,11 @@
 # AisleFlow
-**Can six warehouse robots cross the same depot without sharing a cell or swapping through one another?**
+At tick five, robots A and B try to occupy the same cell. A two-step detour lets all six robots reach their destinations.
 
 ![Independent routes freeze at the first collision while coordinated robots reach all six goals](results/depot.gif)
 
 The left replay freezes at the first conflict. The right replay runs through final parking. Squares indicate goals. Colored lines show planned paths, including overlapping segments. One frame is one synchronous tick.
 
-[Project report](REPORT.md) · [Study guide](guide.pdf) · [Planner](planner.py) · [Independent verification](test_planner.py) · [Results CSV](results/scores.csv)
+[Project report](REPORT.md) · [Implementation notes](guide.pdf) · [Planner](planner.py) · [Independent verification](test_planner.py) · [Results CSV](results/scores.csv)
 
 ## Run locally
 

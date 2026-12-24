@@ -43,4 +43,4 @@ Run the [reproduction commands](README.md#reproduce) inside the driftbench folde
 
 These simulations vary the noise on one trajectory. They do not model torque, collision geometry, calibration error or physical actuation delay. A useful follow-up would test held-out trajectories and timestamped robot logs with independent labels.
 
-[23-page implementation guide](guide.pdf) · [Source](bench.py) · [Tests](test_bench.py)
+[Implementation notes](guide.pdf) · [Source](bench.py) · [Tests](test_bench.py)

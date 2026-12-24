@@ -37,4 +37,4 @@ Run the [local tests](README.md#run-locally) inside the aisleflow folder. Inspec
 
 This discrete model assumes synchronous motion and point robots. Deploying a fleet would require footprint clearance, timing margins and recovery from missed reservations. The next experiment would inject delays and count reservation violations before and after replanning.
 
-[21-page implementation guide](guide.pdf) · [Planner](planner.py) · [Verification code](test_planner.py)
+[Implementation notes](guide.pdf) · [Planner](planner.py) · [Verification code](test_planner.py)
