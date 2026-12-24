@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driftbench / Tracking lab</title>
+<style>
+*{box-sizing:border-box}body{background:#09121e;color:#eff6ff;margin:5vw auto;width:min(94%,1060px);font:16px system-ui}small,label,output{font:13px monospace;color:#a9bed5}h1{font-size:42px;letter-spacing:-2px;margin:8px 0 24px}section,header,footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}canvas,aside{background:#101e30;border:1px solid #27394c;border-radius:16px}canvas{width:60%;flex:auto;min-width:min(100%,410px)}aside{flex:1;min-width:285px;padding:24px}button,select{font:inherit;border:1px solid #395069;border-radius:8px;padding:10px;color:inherit;background:#14273a}button{cursor:pointer;background:#73f5ca;color:#092736;font-weight:bold;width:88px}footer{margin:20px 0}input{flex:1;accent-color:#73f5ca}article{margin:24px 0}b{float:right}i{display:block;height:5px;border-radius:4px;margin:10px 0}p{line-height:1.5;color:#b3c7df}strong{color:#73f5ca}
+</style>
+<header><div><small>ROBOTICS  /  01 &nbsp; + &nbsp; PLANAR TRACKING</small><h1>Driftbench<span style="color:#73f5ca">.</span></h1></div>
+<label>Fault profile <select id="scenario"></select></label></header>
+<section><canvas width="1200" height="900" id="plot" aria-label="Arm tracking replay"></canvas>
+<aside><small>MEAN RMSE &nbsp; / &nbsp; 30 TRIALS</small><div id="metrics"></div>
+<label>Show arm <select id="arm"><option>Raw</option><option>Filtered</option><option selected>Predictive</option></select></label>
+<p id="details"></p><small>SEED 00 &nbsp; / &nbsp; LIVE ERROR</small><h2 id="status"></h2></aside></section>
+<footer><button id="play">Pause</button><input aria-label="Replay time" type="range" id="seek" min="0" max="599" value="0"><output id="time"></output></footer>
+<p>White ring = target &nbsp; · &nbsp; Pink cross = delivered detection &nbsp; · &nbsp; Colored trails = tool paths<br>Pause and scrub through 5–6 seconds in Combined to inspect the hold and restart.</p>
+<script>
+const data=REPLAY_DATA
+const $=id=>document.getElementById(id)
+const ctx=$('plot').getContext('2d')
+const colors=['#ffb666','#a698ff','#73f5ca']
+const scenario=$('scenario'), arm=$('arm'), seek=$('seek')
+for(const key in data) scenario.add(new Option(key,key))
+scenario.value='Combined'
+let running=true, start=performance.now(), frames
+function loadCase(){
+  const [rows,means]=data[scenario.value]
+  frames=rows
+  $('metrics').innerHTML=means.map((n,i)=>
+    `<article style="color:${colors[i]}">${arm.options[i].text}<b>${n.toFixed(2)} mm</b>
+    <i style="background:currentColor;width:${100*n/Math.max(...means)}%"></i></article>`
+  ).join('')
+  $('details').textContent=({Clean:'3 mm camera noise per axis.',Lag:'160 ms camera delay.',Clutter:'8% false detections.',Blackout:'Camera off for 0.9 s.',Combined:'160 ms delay, 8% false detections and a 0.9 s blackout.'})[scenario.value]
+  seek.value=0
+  start=performance.now()
+}
+function path(points,color,width){
+  ctx.beginPath()
+  for(const p of points) ctx.lineTo(...p)
+  ctx.strokeStyle=color
+  ctx.lineWidth=width
+  ctx.stroke()
+}
+function ring(p,r,color){
+  ctx.beginPath()
+  ctx.arc(...p,r,0,2*Math.PI)
+  ctx.strokeStyle=color
+  ctx.lineWidth=2
+  ctx.stroke()
+}
+function draw(now){
+  if(running) seek.value=Math.floor((now-start)/20)%600
+  const t=Number(seek.value), row=frames[t], i=arm.selectedIndex, k=2+3*i
+  ctx.setTransform(2.4,0,0,-2.4,215,790)
+  ctx.clearRect(-100,-50,520,400)
+  for(let x=-100;x<=425;x+=25){
+    path([[x,-50],[x,340]],'#1c3045',0.5)
+    path([[-100,x],[425,x]],'#1c3045',0.5)
+  }
+  ring([0,0],360,'#32465d')
+  path(frames.map(f=>f[0]),'#41566f',1)
+  const links=[[0,0],row[k],row[k+1]]
+  ctx.lineCap='round'
+  path(links,'#657995',13)
+  path(links,'#223851',10)
+  for(const p of links) ring(p,7,colors[i])
+  colors.forEach((c,j)=>path(frames.slice(Math.max(0,t-65),t+1).map(f=>f[3+j*3]),c,2))
+  ring(row[0],9,'white')
+  if(row[1]){
+    const [x,y]=row[1]
+    path([[x-6,y],[x+6,y]],'#ff79ac',2)
+    path([[x,y-6],[x,y+6]],'#ff79ac',2)
+  }
+  const err=Math.hypot(row[0][0]-row[k+1][0],row[0][1]-row[k+1][1])
+  $('status').textContent=err.toFixed(1)+' mm · '+row[k+2]
+  $('time').textContent=(t/50).toFixed(2)+' / 12 s'
+  requestAnimationFrame(draw)
+}
+function toggle(){
+  running=!running
+  start=performance.now()-20*seek.value
+  $('play').textContent=running?'Pause':'Play'
+}
+$('play').onclick=toggle
+seek.oninput=()=>{if(running) toggle()}
+scenario.onchange=loadCase
+loadCase()
+requestAnimationFrame(draw)
+</script>

@@ -1,0 +1,23 @@
+--- a/bench.py
++++ b/bench.py
+@@ -36,7 +36,6 @@
+         self.q = (0., 1.4)
+         self.p = self.v = 0j
+         self.last = None
+-        self.candidate = None
+ 
+     def tick(self, t, frame):
+         state = "coast"
+@@ -49,12 +48,6 @@
+                 h = (stamp - self.last) * DT
+                 prior = self.p + h * self.v
+                 error = z - prior
+-                if h > 0.4:
+-                    previous = self.candidate
+-                    self.candidate = frame
+-                    if not previous or not 0 < stamp - previous[0] <= 4 or abs(z - previous[1]) > 30:
+-                        return "hold"
+-                    self.candidate = None
+                 if h > 0.4 or abs(error) <= 35 + 100 * h:
+                     self.p = z if h > 0.4 else prior + 0.65 * error
+                     self.v = 0j if h > 0.4 else self.v + 0.14 * error / h

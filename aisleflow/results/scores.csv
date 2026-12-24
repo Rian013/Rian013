@@ -1,0 +1,5 @@
+map,robots,independent_bound,first_conflict,joint_cost,makespan,expanded
+Crossing,2,8,2,9,5,2
+Passing bay,2,8,2,11,6,11
+Head-on,2,6,2,8,5,7
+Depot,6,52,5,54,12,7
