@@ -9,6 +9,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Int32MultiArray
+from .escort import PEOPLE, extend
 from .core import astar, detect, EXITS, load, Track
 
 
@@ -38,6 +39,7 @@ class Navigator(Node):
         self.track = Track()
         self.pose = self.scan = self.target = None
         self.odom_time = self.scan_time = self.next_plan = 0.
+        self.release_goal = None
         self.goals = EXITS
         self.vel = self.create_publisher(Twist,'/robot/cmd_vel',1)
         self.path = self.create_publisher(Route,'/exitnav/plan',1)
@@ -74,6 +76,13 @@ class Navigator(Node):
         hit = detect(self.floor,self.pose,scan.ranges,scan.angle_min,
                      scan.angle_increment,scan.range_max)
         if self.target is None and now>=self.next_plan:
+            cell = (round(x),round(y))
+            if cell in self.goals:
+                self.release_goal = cell
+            if getattr(self,'release_goal',None):
+                end = extend(self.release_goal,PEOPLE+1)
+                self.vel.publish(command(self.pose,end) if math.dist((x,y),end)>.04 else Twist())
+                return
             pred = self.track.update(hit,now)
             plan = astar(self.floor,(round(x),round(y)),self.goals,pred)
             route = Route()
@@ -89,6 +98,15 @@ class Navigator(Node):
             self.path.publish(route)
             self.target = plan[1] if len(plan)>1 and plan[1]!=plan[0] else None
             self.next_plan = now+1.
+        # Waiting at a waypoint alone misses crossings that develop in motion.
+        # Yield while the cart is in the approach zone ahead of the vehicle.
+        if self.target and hit:
+            delta = (hit[0]-x,hit[1]-y)
+            segment = (self.target[0]-x,self.target[1]-y)
+            toward = sum(a*b for a,b in zip(delta,segment))
+            if toward>0 and math.hypot(*delta)<1.85:
+                self.vel.publish(Twist())
+                return
         if hit and math.dist((x,y),hit)<0.72:
             self.vel.publish(Twist())
         else:
@@ -114,6 +132,41 @@ class Crossing(Node):
         self.vel.publish(cmd)
 
 
+class Escort(Node):
+    """Follow a sampled leader trail at one-metre arc-length intervals."""
+    def __init__(self):
+        super().__init__('escort')
+        self.poses = {}
+        self.outputs = {}
+        self.distance = 0.
+        self.trail = [(-float(i), (16.,16.-i)) for i in range(PEOPLE, -1,-1)]
+        self.last = -10.
+        self.create_subscription(Odometry,'/robot/odom',self.follow,5)
+        for i in range(1,PEOPLE+1):
+            self.outputs[i]=self.create_publisher(Twist,f'/person{i}/cmd_vel',1)
+            self.create_subscription(Odometry,f'/person{i}/odom',
+                                     lambda m,k=i:self.poses.update({k:pose_of(m)}),5)
+        self.create_timer(.04,self.tick)
+
+    def follow(self,msg):
+        point = pose_of(msg)[:2]
+        ds=math.dist(point,self.trail[-1][1])
+        if ds>.012:
+            self.distance+=ds
+            self.trail.append((self.distance,point))
+        self.last=self.get_clock().now().nanoseconds*1e-9
+
+    def tick(self):
+        fresh=self.get_clock().now().nanoseconds*1e-9-self.last<.35
+        for i,out in self.outputs.items():
+            if not fresh or i not in self.poses:
+                out.publish(Twist())
+                continue
+            s=self.distance-i
+            goal=next(p for length,p in self.trail if length>=s)
+            out.publish(command(self.poses[i],goal))
+
+
 def spin(cls):
     rclpy.init()
     node = cls()
@@ -122,7 +175,7 @@ def spin(cls):
     except KeyboardInterrupt:
         pass
     finally:
-        if rclpy.ok():
+        if rclpy.ok() and hasattr(node,"vel"):
             node.vel.publish(Twist())
         node.destroy_node()
         rclpy.try_shutdown()
@@ -134,3 +187,7 @@ def main():
 
 def crossing():
     spin(Crossing)
+
+
+def escort():
+    spin(Escort)

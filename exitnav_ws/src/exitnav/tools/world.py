@@ -46,6 +46,8 @@ def shape(link,xyz,size,color=None,rot=(0,0,0),sliding=False):
     geo = put(item,'geometry')
     if len(size)==3:
         put(put(geo,'box'),'size',values(size))
+    elif len(size)==1:
+        put(put(geo,'sphere'),'radius',size[0])
     else:
         cyl=put(geo,'cylinder')
         put(cyl,'radius',size[0])
@@ -66,7 +68,7 @@ def depot():
     floor=load('maps/random-32-32-10.map')
     _,base=model('floor',15.5,15.5)
     for c in (None,'697888'):
-        shape(base,(0,0,-.06),(34,34,.12),c)
+        shape(base,(0,0,-.06),(46,46,.12),c)
     for i in range(-16,17):
         shape(base,(i,0,.001),(.014,32,.002),'536272')
         shape(base,(0,i,.001),(32,.014,.002),'536272')
@@ -144,7 +146,58 @@ def vehicle(name,xy):
                       ('robot_base_frame',name+'_base')):
         put(plugin,tag,value)
 
+def person(i):
+    # A mobile ankle collider leaves the escort out of the cart scanning plane.
+    name=f'person{i}'
+    m,b=model(name,16,16-i,moving=True)
+    shape(b,(0,0,.125),(.235,.25),sliding=True)
+    mass=put(b,'inertial')
+    put(mass,'pose','0 0 0.125 0 0 0')
+    put(mass,'mass',5)
+    inertia=put(mass,'inertia')
+    for tag in ('ixx','iyy','izz'):
+        put(inertia,tag,.16)
+    skin=['be794f','794738','d69464','985833'][i-1]
+    shirt=['2152ac','673391','134955','ab3856'][i-1]
+    # Local forward points toward grid south.
+    def part(x,y,z,size,color,group='body',tilt=0):
+        shape(b,(x,y,z),size,color,(tilt,0,0))
+        b[-1].set('name',group+'_'+str(len(b)))
+    for sign in (-1,1):
+        side='l' if sign<0 else 'r'
+        x=.105*sign
+        part(x,0,.675,(.09,.38),steel,'thigh'+side)
+        part(x,0,.48,(.084,),steel,'thigh'+side)
+        part(x,0,.285,(.073,.38),steel,'shin'+side)
+        part(x,-.042,.068,(.157,.278,.12),rubber,'shin'+side)
+        part(x,-.042,.021,(.16,.28,.035),white,'shin'+side)
+        part(.224*sign,0,1.324,(.087,),shirt,'arm'+side)
+        part(.238*sign,0,1.18,(.073,.30),shirt,'arm'+side)
+        part(.242*sign,0,1.035,(.070,),shirt,'arm'+side)
+        part(.242*sign,-.046,.925,(.056,.239),skin,'fore'+side,-.39)
+        part(.242*sign,-.095,.794,(.064,),skin,'fore'+side)
+    part(0,0,.88,(.361,.239,.163),steel)
+    part(0,0,1.17,(.37,.254,.454),shirt)
+    part(0,0,1.16,(.379,.27,.425),yellow)
+    part(0,0,1.043,(.387,.28,.047),white)
+    for s in (-1,1):
+        part(s*.116,0,1.235,(.04,.273,.29),white)
+    part(0,0,1.425,(.072,.146),skin)
+    part(0,-.014,1.581,(.144,),skin)
+    part(0,-.143,1.56,(.032,),skin)
+    for s in (-1,1):
+        part(s*.054,-.144,1.596,(.016,),rubber)
+    part(0,-.025,1.68,(.179,.031),white)
+    part(0,0,1.709,(.144,.087),white)
+    plugin=put(m,'plugin',name=name+'_move',filename='libgazebo_ros_planar_move.so')
+    put(put(plugin,'ros'),'namespace','/'+name)
+    for tag,value in (('update_rate',100),('publish_rate',30),('odometry_frame','world'),
+                      ('robot_base_frame',name+'_base')):
+        put(plugin,tag,value)
+
 depot()
+for i in range(1,5):
+    person(i)
 vehicle('robot',START)
 vehicle('actor',(11,21))
 ET.indent(sdf)

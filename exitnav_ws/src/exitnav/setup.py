@@ -6,4 +6,4 @@ setup(name='exitnav',version='1.0.0',packages=['exitnav'], tests_require=['pytes
                   ('share/exitnav',['package.xml'])]+[
                       ('share/exitnav/'+d,glob(d+'/*.*')) for d in ['maps','launch','worlds']],
       entry_points={'console_scripts':['navigate = exitnav.node:main',
-                                       'crossing = exitnav.node:crossing']})
+                                       'crossing = exitnav.node:crossing', 'escort = exitnav.node:escort']})
