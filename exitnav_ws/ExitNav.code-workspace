@@ -1,0 +1,1 @@
+{"folders":[{"path":"."}],"settings":{"python.testing.unittestEnabled":true,"python.testing.unittestArgs":["-s","src/exitnav/test"],"python.analysis.extraPaths":["src/exitnav"]}}

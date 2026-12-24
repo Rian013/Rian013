@@ -1,0 +1,783 @@
+<sdf version="1.6"><world name="exitnav">
+<gravity>0 0 -9.81</gravity>
+<light name="sun" type="directional"><direction>0.2 0.2 -1</direction></light>
+<scene><ambient>0.65 0.65 0.65 1</ambient></scene>
+<gui><camera name="top"><pose>15.5 -15.5 44 0 1.57 0</pose></camera></gui>
+<model name="floor"><pose>15.5 -15.5 -0.05 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>34 34 0.1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>34 34 0.1</size></box></geometry><material><diffuse>0.23 0.29 0.38 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_0"><pose>7 0 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_17_0"><pose>17 0 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_18_0"><pose>18 0 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_26_0"><pose>26 0 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_21_1"><pose>21 -1 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_25_1"><pose>25 -1 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_1"><pose>31 -1 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_2"><pose>7 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_2"><pose>8 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_2"><pose>15 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_18_2"><pose>18 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_19_2"><pose>19 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_26_2"><pose>26 -2 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_3"><pose>15 -3 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_29_3"><pose>29 -3 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_4"><pose>0 -4 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_4"><pose>15 -4 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_24_4"><pose>24 -4 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_9_5"><pose>9 -5 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_20_5"><pose>20 -5 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_22_5"><pose>22 -5 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_6"><pose>0 -6 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_4_6"><pose>4 -6 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_6_6"><pose>6 -6 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_7"><pose>8 -7 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_23_7"><pose>23 -7 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_24_7"><pose>24 -7 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_2_8"><pose>2 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_6_8"><pose>6 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_12_8"><pose>12 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_14_8"><pose>14 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_8"><pose>15 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_19_8"><pose>19 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_26_8"><pose>26 -8 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_9"><pose>8 -9 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_12_9"><pose>12 -9 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_26_9"><pose>26 -9 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_17_10"><pose>17 -10 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_11"><pose>7 -11 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_11"><pose>8 -11 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_13_11"><pose>13 -11 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_20_11"><pose>20 -11 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_11"><pose>31 -11 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_12"><pose>0 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_5_12"><pose>5 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_12"><pose>7 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_11_12"><pose>11 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_13_12"><pose>13 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_27_12"><pose>27 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_12"><pose>31 -12 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_13"><pose>0 -13 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_9_13"><pose>9 -13 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_11_13"><pose>11 -13 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_30_13"><pose>30 -13 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_4_14"><pose>4 -14 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_14"><pose>7 -14 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_14"><pose>8 -14 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_8_15"><pose>8 -15 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_15"><pose>15 -15 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_20_15"><pose>20 -15 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_16"><pose>0 -16 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_18_16"><pose>18 -16 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_16"><pose>31 -16 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_28_17"><pose>28 -17 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_18"><pose>0 -18 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_1_18"><pose>1 -18 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_6_18"><pose>6 -18 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_18"><pose>15 -18 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_17_18"><pose>17 -18 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_3_19"><pose>3 -19 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_26_19"><pose>26 -19 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_28_19"><pose>28 -19 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_4_20"><pose>4 -20 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_4_21"><pose>4 -21 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_30_21"><pose>30 -21 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_21"><pose>31 -21 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_0_22"><pose>0 -22 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_14_22"><pose>14 -22 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_22_22"><pose>22 -22 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_25_22"><pose>25 -22 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_20_23"><pose>20 -23 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_23_23"><pose>23 -23 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_25_23"><pose>25 -23 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_28_23"><pose>28 -23 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_5_24"><pose>5 -24 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_6_24"><pose>6 -24 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_21_24"><pose>21 -24 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_1_26"><pose>1 -26 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_14_26"><pose>14 -26 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_21_26"><pose>21 -26 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_28_26"><pose>28 -26 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_31_26"><pose>31 -26 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_7_27"><pose>7 -27 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_3_28"><pose>3 -28 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_21_28"><pose>21 -28 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_22_28"><pose>22 -28 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_9_29"><pose>9 -29 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_22_29"><pose>22 -29 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_4_30"><pose>4 -30 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_15_30"><pose>15 -30 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_3_31"><pose>3 -31 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="wall_23_31"><pose>23 -31 0.5 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<collision name="body"><geometry><box><size>1 1 1</size></box></geometry></collision>
+<visual name="v"><geometry><box><size>1 1 1</size></box></geometry><material><diffuse>0.6 0.65 0.72 1</diffuse></material></visual>
+</link>
+</model>
+<model name="exit_0"><pose>16 -31 0.006 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<visual name="v"><geometry><box><size>1 1 0.01</size></box></geometry><material><diffuse>0.1 1 0.5 1</diffuse></material></visual>
+</link>
+</model>
+<model name="exit_1"><pose>16 0 0.006 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<visual name="v"><geometry><box><size>1 1 0.01</size></box></geometry><material><diffuse>0.1 1 0.5 1</diffuse></material></visual>
+</link>
+</model>
+<model name="exit_2"><pose>31 -15 0.006 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<visual name="v"><geometry><box><size>1 1 0.01</size></box></geometry><material><diffuse>0.1 1 0.5 1</diffuse></material></visual>
+</link>
+</model>
+<model name="exit_3"><pose>0 -17 0.006 0 0 0</pose>
+<static>true</static>
+<link name="base">
+<visual name="v"><geometry><box><size>1 1 0.01</size></box></geometry><material><diffuse>0.1 1 0.5 1</diffuse></material></visual>
+</link>
+</model>
+<model name="robot"><pose>16 -16 0.2 0 0 0</pose>
+<link name="base">
+<collision name="body"><geometry><cylinder><radius>0.3</radius><length>0.4</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>0.3</radius><length>0.4</length></cylinder></geometry><material><diffuse>0 0.7 1 1</diffuse></material></visual>
+<inertial><mass>1</mass><inertia><ixx>0.04</ixx><iyy>0.04</iyy>
+        <izz>0.045</izz></inertia></inertial>
+<sensor name="lidar" type="ray"><pose>0 0 0.24 0 0 0</pose>
+        <always_on>true</always_on><update_rate>20</update_rate>
+        <ray><scan><horizontal><samples>360</samples><resolution>1</resolution>
+        <min_angle>0</min_angle><max_angle>6.26573201466</max_angle></horizontal></scan>
+        <range><min>0.05</min><max>10</max><resolution>0.001</resolution></range></ray>
+        <plugin name="scan" filename="libgazebo_ros_ray_sensor.so"><ros>
+        <remapping>~/out:=/scan</remapping></ros><output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>robot_base</frame_name></plugin></sensor>
+</link>
+<plugin name="robot_move" filename="libgazebo_ros_planar_move.so">
+        <ros><namespace>/robot</namespace></ros><update_rate>100</update_rate>
+        <publish_rate>30</publish_rate><odometry_frame>world</odometry_frame>
+        <robot_base_frame>robot_base</robot_base_frame></plugin>
+</model>
+<model name="actor"><pose>11 -21 0.4 0 0 0</pose>
+<link name="base">
+<collision name="body"><geometry><cylinder><radius>0.3</radius><length>0.8</length></cylinder></geometry></collision>
+<visual name="v"><geometry><cylinder><radius>0.3</radius><length>0.8</length></cylinder></geometry><material><diffuse>1 0.2 0.1 1</diffuse></material></visual>
+<inertial><mass>1</mass><inertia><ixx>0.04</ixx><iyy>0.04</iyy>
+        <izz>0.045</izz></inertia></inertial>
+</link>
+<plugin name="actor_move" filename="libgazebo_ros_planar_move.so">
+        <ros><namespace>/actor</namespace></ros><update_rate>100</update_rate>
+        <publish_rate>30</publish_rate><odometry_frame>world</odometry_frame>
+        <robot_base_frame>actor_base</robot_base_frame></plugin>
+</model>
+</world></sdf>

@@ -13,6 +13,14 @@ An overhead camera detects objects with YOLOv8. ArUco markers map detections int
 
 [Explore the ROS 2 pipeline](https://github.com/Rian013/px150-object-tracking) · [Watch the full demo](https://github.com/Rian013/px150-object-tracking/blob/main/assets/demo.mp4)
 
+## [ExitNav · Multi-exit A* navigation in ROS 2](https://github.com/Rian013/Rian013/tree/main/exitnav_ws)
+
+<a href="https://github.com/Rian013/Rian013/tree/main/exitnav_ws"><img src="https://raw.githubusercontent.com/Rian013/Rian013/main/exitnav_ws/src/exitnav/results/replay.gif" width="100%" alt="A robot detours behind a moving obstacle on its way to one of four exits"></a>
+
+A simulated LiDAR scan reveals a moving obstacle approaching the shortest route. The planner predicts the crossing and can wait, detour, or choose another exit. In **120 headless scenarios**, predictive A* reached an exit every time. Static A* recorded 10 contacts. The ROS 2 package passed eight tests. Gazebo integration is pending runtime validation.
+
+[Code and setup](https://github.com/Rian013/Rian013/tree/main/exitnav_ws) · [IEEE-style project report](https://github.com/Rian013/Rian013/blob/main/exitnav_ws/src/exitnav/report/ExitNav.pdf) · [Trial data](https://github.com/Rian013/Rian013/blob/main/exitnav_ws/src/exitnav/results/trials.csv)
+
 ## Robotics simulations
 
 <table>
@@ -47,7 +55,6 @@ I compared both models on **50 NYU Depth V2 samples** and projected their depth 
 ## Work in progress
 
 - **LeGO-LOAM** — Building a 3D LiDAR mapping and pose estimation pipeline.
-- **A\* planning in ROS 2** — Testing path planning around moving obstacles in Gazebo.
 
 ## Tools I use
 
