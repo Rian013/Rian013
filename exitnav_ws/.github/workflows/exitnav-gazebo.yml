@@ -1,0 +1,39 @@
+name: ExitNav Gazebo integration
+on:
+  push:
+    branches: [exitnav-3d]
+    paths: ['exitnav_ws/src/exitnav/**', '.github/workflows/exitnav-gazebo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crossing:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    container: ros:humble-ros-base-jammy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Gazebo Classic and ROS 2 plugins
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gazebo ros-humble-gazebo-ros ros-humble-gazebo-plugins python3-numpy python3-pytest
+      - name: Compile, test and drive the warehouse crossing
+        run: |
+          source /opt/ros/humble/setup.bash
+          if test -d exitnav_ws; then cd exitnav_ws; fi
+          colcon build --packages-select exitnav
+          source install/setup.bash
+          colcon test --packages-select exitnav --return-code-on-test-failure
+          bash src/exitnav/tools/run_gazebo_check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gazebo-validation
+          path: |
+            **/gazebo_trace.json
+            **/gazebo_runtime.log

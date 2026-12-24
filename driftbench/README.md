@@ -1,15 +1,15 @@
 # Driftbench
-**How much does a robot arm miss by when the camera is 160 ms late?**
+A camera frame can be accurate and still send the gripper to the wrong place. At 160 ms of delay, the target has already moved.
 
 ![Four seconds of combined faults with live tip errors](preview.gif)
 
-A deterministic tabletop tracking lab in Python. Replay the same noisy camera stream through three controllers. Watch a planar arm miss the target, freeze during a blackout and recover. The white ring marks the target. The colored traces show the three tools.
+I ran three controllers on the same camera stream. Smoothing the detections barely changed the error under delay. Estimating how far the target had moved since capture brought it down from 28.07 to 19.88 mm.
 
-[Project report](REPORT.md) · **[Study guide](guide.pdf)** · [Per-trial results](scores.csv) · [Simulator](bench.py) · [Tests](test_bench.py)
+[Project report](REPORT.md) · [Implementation notes](guide.pdf) · [Per-trial results](scores.csv) · [Simulator](bench.py) · [Tests](test_bench.py)
 
-## Try it in one minute
+## Replay a missed detection
 
-Download the repository and open **index.html** in a browser. Everything runs offline. Select **Lag** and switch between Raw and Predictive. Next, pause **Combined** at 5.50 s. Scrub to 6.20 s and explain why holding still can increase tracking error. The chart averages 30 trials. The live readout shows the instant error for seed 0.
+Download [index.html](https://raw.githubusercontent.com/Rian013/Rian013/main/driftbench/index.html) and open it locally. Pause **Combined** at 5.50 s. The white ring keeps moving while the arm holds its last pose. Advance to 6.20 s to see it reacquire the target. The replay shows seed 0. The bars average 30 runs.
 
 ## Results
 
@@ -52,5 +52,3 @@ The two-frame check reduces the worst observed Combined trial from 61.34 to 48.3
 - Closed-form inverse kinematics drives two 180 mm links with independent 2 rad/s speed limits. Forward kinematics gives the tool point for scoring.
 
 This is a kinematic simulation with a known synthetic target. It omits torque, contact, acceleration limits, perception inference and calibration error. It sends no robot commands. Generalization to new paths or hardware remains untested.
-
-A useful next experiment is offline evaluation on timestamped ROS 2 detections with independent ground truth. The evaluation workflow connects to [robotics evaluation engineering](https://job-boards.greenhouse.io/mavenrobotics/jobs/5456483008).

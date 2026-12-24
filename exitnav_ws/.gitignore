@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+
+gazebo_trace.json
+gazebo_runtime.log

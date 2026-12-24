@@ -1,14 +1,32 @@
-# ExitNav · Multi-exit navigation with predictive A*
+# ExitNav
 
-**The nearest exit is 15 steps away. A moving obstacle will cross the direct route at step five. Which way should the robot go?**
+A mobile robot leads four people through a warehouse while a cart crosses their path. There are four exits. The run ends when the last person is outside.
 
-![The robot diverts left and passes behind an approaching disk on a public occupancy grid](src/exitnav/results/replay.gif)
+[![The cyan guide leads four people past the orange cart](src/exitnav/results/evacuation.jpg)](src/exitnav/results/evacuation.mp4)
 
-[IEEE-style project paper](src/exitnav/report/ExitNav.pdf) · [Planner](src/exitnav/exitnav/core.py) · [ROS 2 nodes](src/exitnav/exitnav/node.py) · [360 trial records](src/exitnav/results/trials.csv) · [Tests](src/exitnav/test)
+[Watch the 24-second video](https://github.com/Rian013/Rian013/raw/refs/heads/main/exitnav_ws/src/exitnav/results/evacuation.mp4) · [Report](src/exitnav/report/ExitNav.pdf) · [Planner](src/exitnav/exitnav/core.py) · [ROS nodes](src/exitnav/exitnav/node.py) · [Trial data](src/exitnav/results/trials.csv)
 
-In the replay, the robot starts at (16,16). It sees a disk crossing from the left. At four seconds the planner diverts one cell west, passes behind the disk, and reaches the south exit in 17 seconds. The orange rings are predicted positions, the blue line is the current plan, and the mint line is the executed path. The animation comes from the deterministic headless simulator.
+## At the crossing
 
-## What was measured
+At four seconds the cart is still beside the route. If the robot keeps going straight, both will reach the same spot one second later. The guide steps west and lets the cart pass. The four followers take the same turn, each one meter behind the previous person.
+
+In the video, the robot reaches the south gate at 17 seconds. If it stopped there, the people behind it would be stuck in the aisle. The guide travels another five meters. The last follower clears the gate by second 22.
+
+The video uses the warehouse geometry from the Gazebo world and positions from the [grid replay](src/exitnav/results/escort.json). Open3D renders the walking motion and cuts down the front racks to keep the group in view. In the Gazebo run the robot uses live scans, odometry and velocity commands. Its path can differ from the replay.
+
+## Gazebo run
+
+The first Gazebo run reached the gate but failed the clearance check. The controller was finishing a move while the cart entered the crossing. It now checks each scan during the move and yields when the cart is ahead and within 1.85 m.
+
+A second problem showed up when the people started walking. Following the next full waypoint caused them to bunch up. The escort controller now interpolates along the path and pauses a follower if the gap ahead drops below 0.68 m.
+
+In the [recorded Gazebo test](https://github.com/Rian013/Rian013/actions/runs/51569631907), the last person cleared the boundary by **24.452 s**. The closest sampled distance from the cart to a member of the group was **1.31 m**. These are observations from one simulation. [Position samples](src/exitnav/results/gazebo_samples.csv) show the guide, cart and followers in Gazebo world coordinates.
+
+The escort node samples the robot’s path from odometry and gives each follower a target along that trail. The simulated people have simple ankle-level collision cylinders below the scan plane. The cart is tall enough to appear in the scan. Walking is animated in the replay. The Gazebo follower models move as rigid bodies.
+
+## What prediction changed
+
+These trials isolate the **robot alone** in a one-second grid simulator. Each planner gets the same 120 combinations of start, speed and crossing time.
 
 | Planner | Arrivals / 120 | Contacts | Mean arrival on 110 shared successes |
 |---|---:|---:|---:|
@@ -18,7 +36,7 @@ In the replay, the robot starts at (16,16). It sees a disk crossing from the lef
 
 The sweep combines three starts, two speeds and twenty starting phases on one map. All 120 scenarios are repeated for each policy. No runs timed out. The predictive policy changed its selected exit in four runs. Its smallest measured center separation was 0.8944 m. Contact occurs below 0.60 m.
 
-**Validation status** — ROS 2 Humble built the package and discovered both executables. Eight colcon tests passed, including ROS message callbacks with mocked publishers. Static route lengths matched an independent breadth-first search from every one of the 922 free cells. Gazebo Classic and its plugins were unavailable on the build host, and DDS sockets were restricted. The world, launch file and motion adapter are supplied for integration testing. All navigation measurements above come from headless simulation.
+The shortest-path check uses a separate breadth-first search. It agreed with A* from all 922 open cells. The group test checks the entire interval between steps so it can catch two bodies passing through each other.
 
 ## How it chooses an exit
 
@@ -46,15 +64,22 @@ python3 -m pip install -r requirements.txt
 export PYTHONPATH="$PWD:$PYTHONPATH"
 python3 -m unittest test.test_planner -v
 python3 -m exitnav.sim
+python3 -m exitnav.escort
 python3 tools/replay.py
 python3 report/paper.py
 ```
 
 The simulator writes CSV and JSON files to results/. The paper source is a fixed report for the supplied experiment. Update its narrative and charts before using different data.
 
-## Build and test ROS 2
+To render the 3D video, install Open3D 0.19, FFmpeg and the DejaVu fonts. From src/exitnav run `PYTHONPATH=. python3 tools/film.py` with EGL support. An existing video is included so rendering is optional.
 
-Use a separate shell with ROS 2 Humble and colcon. From the workspace root containing src/ run
+## Run it on Ubuntu 22.04
+
+With ROS 2 Humble and its package sources configured, run `bash run.sh --install` from this workspace. This installs Gazebo Classic and the ROS plugins through apt, builds the project, runs the tests and starts the 3D scene. It requires network access and sudo for apt. Later runs use `bash run.sh`. Use `bash run.sh --check` to run without the GUI, or `bash run.sh --build-only` for the local test suite.
+
+## Build and test ROS 2 manually
+
+Use a separate shell with ROS 2 Humble and colcon. Run these commands from the workspace root that contains src/.
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -67,7 +92,7 @@ ros2 pkg executables exitnav
 
 ## Gazebo Classic integration
 
-The supplied world targets the ROS 2 gazebo_ros plugins for **Gazebo Classic 11**. It uses a planar base, simulated ray sensor and a separately controlled crossing disk. It has no external model downloads. A Gazebo Sim / ros_gz installation uses a different plugin interface.
+The world uses the ROS 2 gazebo_ros plugins for **Gazebo Classic 11**. It uses a holonomic base, ray sensor, moving cart and four follower models. It has no external model downloads. A Gazebo Sim / ros_gz installation uses a different plugin interface.
 
 On an Ubuntu 22.04 ROS 2 Humble installation with the Classic packages available, install the dependencies and start the simulator in the sourced workspace.
 
@@ -76,7 +101,9 @@ sudo apt install ros-humble-gazebo-ros-pkgs
 ros2 launch exitnav exitnav.launch.py
 ```
 
-In a second sourced terminal inspect the scan, robot pose and the selected path. Close the south exit with a complete list of closed IDs. Send an empty array to reopen all four.
+For the automated check, close the GUI run first and execute `bash src/exitnav/tools/run_gazebo_check.sh` from the sourced workspace root. It starts a new Gazebo server and records gazebo_trace.json and gazebo_runtime.log.
+
+For manual testing, in a second sourced terminal inspect the scan, robot pose and the selected path. Close the south exit with a complete list of closed IDs. Send an empty array to reopen all four.
 
 ```bash
 ros2 topic hz /scan
@@ -93,7 +120,7 @@ To rebuild the world from the map, run `PYTHONPATH=. python3 tools/world.py` fro
 
 ## Limits and sources
 
-The simulator assumes perfect localization, one known-radius disk and synchronized cell motion. Changes of direction, occlusion and delayed actuation can invalidate the forecast. The implementation is a simulation prototype. Keep its velocity topics disconnected from real robots.
+This is a scripted evacuation drill, not a model of crowd behavior. The planner tracks one cart and does not plan jointly for the whole group. The grid experiment assumes perfect localization and synchronized cell motion. Changes of direction, occlusion and delayed actuation can invalidate the forecast. The implementation is a simulation prototype. Keep its velocity topics disconnected from real robots.
 
 - [Moving AI Lab benchmark](https://movingai.com/benchmarks/mapf/) and [specific map mirror](https://github.com/Kei18/pibt2/blob/faab5b916649549f1cd563df8dbf6e4f6382f631/map/random-32-32-10.map). The exits, physical scale, obstacle and starts are project fixtures. [Map provenance](src/exitnav/maps/SOURCE.md).
 - [Hart, Nilsson and Raphael, 1968](https://doi.org/10.1109/TSSC.1968.300136) for A*.

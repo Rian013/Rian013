@@ -13,5 +13,5 @@ def generate_launch_description():
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gazebo)),
                                  launch_arguments={'world': str(world)}.items()),
         *[Node(package='exitnav',executable=exe,parameters=[{'use_sim_time':True}],
-               output='screen') for exe in ('navigate','crossing')]
+               output='screen') for exe in ('navigate','crossing','escort')]
     ])
