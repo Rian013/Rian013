@@ -1,0 +1,41 @@
+name: RoverDeck camera test
+on:
+  push:
+    branches: [roverdeck-camera]
+    paths: ['roverdeck/**', '.github/workflows/roverdeck.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    container: ros:humble-ros-base-jammy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Gazebo and OpenCV
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gazebo ros-humble-gazebo-ros ros-humble-gazebo-plugins python3-opencv xvfb xauth libgl1-mesa-dri
+      - name: Fly with rendered frames
+        working-directory: roverdeck
+        run: |
+          source /opt/ros/humble/setup.bash
+          python3 -m unittest discover -s test
+          python3 -m sim.world > /tmp/deck.world
+          export LIBGL_ALWAYS_SOFTWARE=1 GAZEBO_MODEL_DATABASE_URI=""
+          xvfb-run -a gzserver --verbose -s libgazebo_ros_init.so /tmp/deck.world > gazebo.log 2>&1 &
+          trap 'tail -60 gazebo.log' EXIT
+          timeout 200 python3 -m sim.gazebo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-camera
+          path: |
+            roverdeck/gazebo-*.jpg
+            roverdeck/gazebo.log
