@@ -33,6 +33,7 @@ The first Gazebo run reached the gate but failed the clearance check. The robot 
 
 | Project | Result |
 | --- | --- |
+| [RoverDeck](https://github.com/Rian013/Rian013/tree/main/roverdeck) | A simulated drone loses sight of a moving rover for 0.6 seconds, then [catches up and lands](https://github.com/Rian013/Rian013/raw/refs/heads/main/roverdeck/results/landing.mp4). Tracking the rover’s velocity gave 36 landings in 36 trials. Chasing its position alone gave 18 at the higher gain. |
 | [Monocular depth estimation](https://github.com/Rian013/depth-estimation-midas-vs-dav2) | MiDaS had lower depth error on 50 NYU Depth V2 samples. Depth Anything V2 produced sharper edges in the scenes I compared. |
 | [Driftbench](https://github.com/Rian013/Rian013/tree/main/driftbench) | With 160 ms of camera delay, predicting the target’s motion reduced simulated tracking error from [28.07 to 19.88 mm](https://github.com/Rian013/Rian013/blob/main/driftbench/REPORT.md). |
 | [AisleFlow](https://github.com/Rian013/Rian013/tree/main/aisleflow) | Two of six warehouse robots needed the same cell at the same time. A [two-step detour](https://github.com/Rian013/Rian013/blob/main/aisleflow/results/depot.gif) resolved the conflict. |

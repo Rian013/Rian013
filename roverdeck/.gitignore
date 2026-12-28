@@ -6,3 +6,4 @@ __pycache__/
 gazebo-*.jpg
 gazebo.log
 *.world
+results/*.csv
