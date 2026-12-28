@@ -1,0 +1,31 @@
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: world
+    Background Color: 20; 28; 38
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground
+      Enabled: true
+      Plane Cell Count: 24
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Flight
+      Enabled: true
+      Topic:
+        Value: /roverdeck/view
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Image
+      Name: Camera
+      Enabled: true
+      Topic:
+        Value: /roverdeck/camera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 13
+      Pitch: 0.48
+      Yaw: 4.9
+      Focal Point:
+        X: 3
+        Y: 0
+        Z: 2

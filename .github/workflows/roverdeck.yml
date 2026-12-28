@@ -1,7 +1,7 @@
 name: RoverDeck camera test
 on:
   push:
-    branches: [roverdeck-camera]
+    branches: [main, roverdeck-camera]
     paths: ['roverdeck/**', '.github/workflows/roverdeck.yml']
   workflow_dispatch:
 permissions:
@@ -39,3 +39,32 @@ jobs:
           path: |
             roverdeck/gazebo-*.jpg
             roverdeck/gazebo.log
+  px4-messages:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    container: ros:humble-ros-base-jammy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PX4/px4_msgs
+          ref: release/1.15
+          path: messages/src/px4_msgs
+          persist-credentials: false
+      - name: Check velocity fields, heartbeat and timeout
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd messages
+          MAKEFLAGS=-j2 colcon build --packages-select px4_msgs
+          source install/setup.bash
+          cd ../roverdeck
+          export ROS_LOCALHOST_ONLY=1
+          python3 -m sim.px4 &
+          pid=$!
+          trap 'kill $pid || true' EXIT
+          python3 -m sim.check_px4
