@@ -21,7 +21,7 @@ jobs:
       - name: Install Gazebo and OpenCV
         run: |
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gazebo ros-humble-gazebo-ros ros-humble-gazebo-plugins python3-opencv xvfb xauth libgl1-mesa-dri
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gazebo ros-humble-gazebo-ros ros-humble-gazebo-plugins python3-opencv ros-humble-rviz2 xvfb xauth libgl1-mesa-dri
       - name: Fly with rendered frames
         working-directory: roverdeck
         run: |
@@ -32,6 +32,24 @@ jobs:
           xvfb-run -a gzserver --verbose -s libgazebo_ros_init.so /tmp/deck.world > gazebo.log 2>&1 &
           trap 'tail -60 gazebo.log' EXIT
           timeout 200 python3 -m sim.gazebo
+      - name: Open RViz with the ROS mission on a virtual display
+        working-directory: roverdeck
+        run: |
+          source /opt/ros/humble/setup.bash
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a bash -ec '
+            rviz2 -d sim/deck.rviz > rviz.log 2>&1 &
+            pid=$!
+            trap "cat rviz.log; kill $pid || true" EXIT
+            sleep 5
+            python3 -m roverdeck.ros &
+            flight=$!
+            sleep 3
+            kill -0 $pid
+            ros2 topic info /roverdeck/view | grep -E "Subscription count: [1-9]"
+            ros2 topic info /roverdeck/camera | grep -E "Subscription count: [1-9]"
+            wait $flight
+          '
       - uses: actions/upload-artifact@v4
         if: always()
         with:
